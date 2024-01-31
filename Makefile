@@ -3,7 +3,7 @@ vim_bundle_dir = $(HOME)/.vim/bundle
 vundle = $(HOME)/.vim/bundle/Vundle.vim
 dotfiles = $(HOME)/.dotfiles
 vimrc = $(HOME)/.vimrc
-bin_dir = /usr/local/bin
+bin_dir = /opt/homebrew/bin
 brew = $(bin_dir)/brew
 tmux = $(bin_dir)/tmux
 

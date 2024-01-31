@@ -3,14 +3,15 @@ set nocompatible        " Must be first line
 " The next three lines ensure that the ~/.vim/bundle/ system works
 filetype on
 filetype off
-call plug#begin()
+call plug#begin('~/.vim/plugged')
+
+Plug 'neoclide/coc.nvim', {'branch': 'release'}
 
 " Load bundles
 " DEPS
 " Plug 'gmarik/Vundle.vim'
 Plug 'MarcWeber/vim-addon-mw-utils'
 Plug 'tomtom/tlib_vim'
-Plug 'neoclide/coc.nvim', {'branch': 'release'}
 
 " General
 Plug 'altercation/vim-colors-solarized'
@@ -51,18 +52,17 @@ Plug 'terryma/vim-multiple-cursors'
 Plug 'honza/vim-snippets'
 Plug 'mkitt/tabline.vim'
 Plug 'gcmt/taboo.vim'
-" Plug 'JamshedVesuna/vim-markdown-preview'
-
-"let g:ycm_path_to_python_interpreter = '/Users/dfox-powell/dev/optimizely/optimizely/out/python'
+" Plug 'slim-template/vim-slim'
+" " Plug 'JamshedVesuna/vim-markdown-preview'
 
 call plug#end()
 
-" coc.vim config
-" Set internal encoding of vim, not needed on neovim, since coc.nvim using some
-" unicode characters in the file autoload/float.vim
-set encoding=utf-8
+" " coc.vim config
+" " Set internal encoding of vim, not needed on neovim, since coc.nvim using some
+" " unicode characters in the file autoload/float.vim
+" set encoding=utf-8
 
-" TextEdit might fail if hidden is not set.
+" " TextEdit might fail if hidden is not set.
 set hidden
 
 " Some servers have issues with backup files, see #649.
@@ -82,37 +82,37 @@ set shortmess+=c
 " Always show the signcolumn, otherwise it would shift the text each time
 " diagnostics appear/become resolved.
 if has("nvim-0.5.0") || has("patch-8.1.1564")
-  " Recently vim can merge signcolumn and number column into one
-  set signcolumn=number
+" " Recently vim can merge signcolumn and number column into one
+" set signcolumn=number
 else
-  set signcolumn=yes
+" set signcolumn=yes
 endif
 
 " Use tab for trigger completion with characters ahead and navigate.
 " NOTE: Use command ':verbose imap <tab>' to make sure tab is not mapped by
 " other plugin before putting this into your config.
 inoremap <silent><expr> <TAB>
-      \ pumvisible() ? "\<C-n>" :
-      \ <SID>check_back_space() ? "\<TAB>" :
-      \ coc#refresh()
+    " \ pumvisible() ? "\<C-n>" :
+    " \ <SID>check_back_space() ? "\<TAB>" :
+    " \ coc#refresh()
 inoremap <expr><S-TAB> pumvisible() ? "\<C-p>" : "\<C-h>"
 
 function! s:check_back_space() abort
-  let col = col('.') - 1
-  return !col || getline('.')[col - 1]  =~# '\s'
+" let col = col('.') - 1
+" return !col || getline('.')[col - 1]  =~# '\s'
 endfunction
 
 " Use <c-space> to trigger completion.
 if has('nvim')
-  inoremap <silent><expr> <c-space> coc#refresh()
+" inoremap <silent><expr> <c-space> coc#refresh()
 else
-  inoremap <silent><expr> <c-@> coc#refresh()
+" inoremap <silent><expr> <c-@> coc#refresh()
 endif
 
 " Make <CR> auto-select the first completion item and notify coc.nvim to
 " format on enter, <cr> could be remapped by other vim plugin
 inoremap <silent><expr> <cr> pumvisible() ? coc#_select_confirm()
-                              \: "\<C-g>u\<CR>\<c-r>=coc#on_enter()\<CR>"
+                            " \: "\<C-g>u\<CR>\<c-r>=coc#on_enter()\<CR>"
 
 " Use `[g` and `]g` to navigate diagnostics
 " Use `:CocDiagnostics` to get all diagnostics of current buffer in location list.
@@ -129,13 +129,13 @@ nmap <silent> gr <Plug>(coc-references)
 nnoremap <silent> K :call <SID>show_documentation()<CR>
 
 function! s:show_documentation()
-  if (index(['vim','help'], &filetype) >= 0)
-    execute 'h '.expand('<cword>')
-  elseif (coc#rpc#ready())
-    call CocActionAsync('doHover')
-  else
-    execute '!' . &keywordprg . " " . expand('<cword>')
-  endif
+" if (index(['vim','help'], &filetype) >= 0)
+  " execute 'h '.expand('<cword>')
+" elseif (coc#rpc#ready())
+  " call CocActionAsync('doHover')
+" else
+  " execute '!' . &keywordprg . " " . expand('<cword>')
+" endif
 endfunction
 
 " Highlight the symbol and its references when holding the cursor.
@@ -149,11 +149,11 @@ xmap <leader>f  <Plug>(coc-format-selected)
 nmap <leader>f  <Plug>(coc-format-selected)
 
 augroup mygroup
-  autocmd!
-  " Setup formatexpr specified filetype(s).
-  autocmd FileType typescript,json setl formatexpr=CocAction('formatSelected')
-  " Update signature help on jump placeholder.
-  autocmd User CocJumpPlaceholder call CocActionAsync('showSignatureHelp')
+" autocmd!
+" " Setup formatexpr specified filetype(s).
+" autocmd FileType typescript,json setl formatexpr=CocAction('formatSelected')
+" " Update signature help on jump placeholder.
+" autocmd User CocJumpPlaceholder call CocActionAsync('showSignatureHelp')
 augroup end
 
 " Applying codeAction to the selected region.
@@ -182,12 +182,12 @@ omap ac <Plug>(coc-classobj-a)
 
 " Remap <C-f> and <C-b> for scroll float windows/popups.
 if has('nvim-0.4.0') || has('patch-8.2.0750')
-  nnoremap <silent><nowait><expr> <C-f> coc#float#has_scroll() ? coc#float#scroll(1) : "\<C-f>"
-  nnoremap <silent><nowait><expr> <C-b> coc#float#has_scroll() ? coc#float#scroll(0) : "\<C-b>"
-  inoremap <silent><nowait><expr> <C-f> coc#float#has_scroll() ? "\<c-r>=coc#float#scroll(1)\<cr>" : "\<Right>"
-  inoremap <silent><nowait><expr> <C-b> coc#float#has_scroll() ? "\<c-r>=coc#float#scroll(0)\<cr>" : "\<Left>"
-  vnoremap <silent><nowait><expr> <C-f> coc#float#has_scroll() ? coc#float#scroll(1) : "\<C-f>"
-  vnoremap <silent><nowait><expr> <C-b> coc#float#has_scroll() ? coc#float#scroll(0) : "\<C-b>"
+" nnoremap <silent><nowait><expr> <C-f> coc#float#has_scroll() ? coc#float#scroll(1) : "\<C-f>"
+" nnoremap <silent><nowait><expr> <C-b> coc#float#has_scroll() ? coc#float#scroll(0) : "\<C-b>"
+" inoremap <silent><nowait><expr> <C-f> coc#float#has_scroll() ? "\<c-r>=coc#float#scroll(1)\<cr>" : "\<Right>"
+" inoremap <silent><nowait><expr> <C-b> coc#float#has_scroll() ? "\<c-r>=coc#float#scroll(0)\<cr>" : "\<Left>"
+" vnoremap <silent><nowait><expr> <C-f> coc#float#has_scroll() ? coc#float#scroll(1) : "\<C-f>"
+" vnoremap <silent><nowait><expr> <C-b> coc#float#has_scroll() ? coc#float#scroll(0) : "\<C-b>"
 endif
 
 " Use CTRL-S for selections ranges.
@@ -259,11 +259,11 @@ set clipboard=unnamed
 " Vim UI {
 
 if filereadable(expand("~/.vim/plugged/vim-colors-solarized/colors/solarized.vim"))
-  let g:solarized_termcolors=256
-  let g:solarized_termtrans=1
-  let g:solarized_contrast="normal"
-  let g:solarized_visibility="normal"
-  color solarized             " Load a colorscheme
+" let g:solarized_termcolors=256
+" let g:solarized_termtrans=1
+" let g:solarized_contrast="normal"
+" let g:solarized_visibility="normal"
+" color solarized             " Load a colorscheme
 endif
 
 set tabpagemax=15               " Only show 15 tabs
@@ -275,22 +275,22 @@ highlight clear SignColumn      " SignColumn should match background for
 " things like vim-gitgutter
 
 if has('cmdline_info')
-  set ruler                   " Show the ruler
-  set rulerformat=%30(%=\:b%n%y%m%r%w\ %l,%c%V\ %P%) " A ruler on steroids
-  set showcmd                 " Show partial commands in status line and
-  " Selected characters/lines in visual mode
+" set ruler                   " Show the ruler
+" set rulerformat=%30(%=\:b%n%y%m%r%w\ %l,%c%V\ %P%) " A ruler on steroids
+" set showcmd                 " Show partial commands in status line and
+" " Selected characters/lines in visual mode
 endif
 
 if has('statusline')
-  set laststatus=2
+" set laststatus=2
 
-  " Broken down into easily includeable segments
-  set statusline=%<%f\                     " Filename
-  set statusline+=%w%h%m%r                 " Options
-  set statusline+=%{fugitive#statusline()} " Git Hotness
-  set statusline+=\ [%{&ff}/%Y]            " Filetype
-  set statusline+=\ [%{getcwd()}]          " Current dir
-  set statusline+=%=%-14.(%l,%c%V%)\ %p%%  " Right aligned file nav info
+" " Broken down into easily includeable segments
+" set statusline=%<%f\                     " Filename
+" set statusline+=%w%h%m%r                 " Options
+" set statusline+=%{fugitive#statusline()} " Git Hotness
+" set statusline+=\ [%{&ff}/%Y]            " Filetype
+" set statusline+=\ [%{getcwd()}]          " Current dir
+" set statusline+=%=%-14.(%l,%c%V%)\ %p%%  " Right aligned file nav info
 endif
 
 set backspace=indent,eol,start  " Backspace for dummies
@@ -463,7 +463,7 @@ set sessionoptions+=tabpages,globals
 
 " airline
 if !exists('g:airline_symbols')
-  let g:airline_symbols = {}
+" let g:airline_symbols = {}
 endif
 
 let g:airline_powerline_fonts = 1
@@ -495,16 +495,16 @@ let g:ctrlp_working_path_mode = 'r'
 nnoremap <silent> <D-t> :CtrlP<CR>
 nnoremap <silent> <D-r> :CtrlPMRU<CR>
 let g:ctrlp_custom_ignore = {
-      \ 'dir':  '\.git$\|\.hg$\|\.svn$',
-      \ 'file': '\.exe$\|\.so$\|\.dll$'
-      \ }
+    " \ 'dir':  '\.git$\|\.hg$\|\.svn$',
+    " \ 'file': '\.exe$\|\.so$\|\.dll$'
+    " \ }
 let g:ctrlp_user_command = {
-      \ 'types': {
-      \ 1: ['.git', 'cd %s && git ls-files . --cached --exclude-standard --others'],
-      \ 2: ['.hg', 'hg --cwd %s locate -I .'],
-      \ },
-      \ 'fallback': 'find %s -type f'
-      \ }
+    " \ 'types': {
+    " \ 1: ['.git', 'cd %s && git ls-files . --cached --exclude-standard --others'],
+    " \ 2: ['.hg', 'hg --cwd %s locate -I .'],
+    " \ },
+    " \ 'fallback': 'find %s -type f'
+    " \ }
 
 " markdown_preview
 " let vim_markdown_preview_hotkey='<C-r>'
@@ -537,9 +537,9 @@ hi TabLineFill  ctermfg=Black  ctermbg=Green     cterm=NONE
 hi TabLineSel   ctermfg=White  ctermbg=DarkBlue  cterm=NONE
 
 if has('gui_running')
-  set guifont=Monaco:h12    " set fonts for gui vim
-  "set transparency=5        " set transparent window
-  set guioptions=egmrt  " hide the gui menubar
+" set guifont=Monaco:h12    " set fonts for gui vim
+" "set transparency=5        " set transparent window
+" set guioptions=egmrt  " hide the gui menubar
 endif
 
 " Fugitive {

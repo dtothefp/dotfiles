@@ -136,7 +136,7 @@ unbind l
 bind C-a last-window
 
 # Bigger history
-set -g history-limit 10000
+set -g history-limit 50000
 
 # Activity
 setw -g monitor-activity on
