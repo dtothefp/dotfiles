@@ -10,7 +10,7 @@ tmux = $(bin_dir)/tmux
 vimbundles: $(vimrc) $(vundle)
 	vim +BundleInstall! +BundleClean +qall
 
-symlinks: $(dotfiles) $(tmux)
+symlinks: # $(dotfiles) $(tmux)
 	$(root_dir)/scripts/symlink_dotfiles
 
 $(dotfiles): $(root_dir)

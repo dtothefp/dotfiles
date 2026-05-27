@@ -1,24 +1,49 @@
 eval "$(/opt/homebrew/bin/brew shellenv)"
-path+=(/Users/dfox-powell/bin:/Users/dfox-powell/.rover/bin)
-export NVM_DIR="$HOME/.nvm"
-export APOLLO_KEY="service:My-Graph-pg1jsf:YCSFodwbQA7ySva1a-ZjMg"
-NVM_INSTALL_DIR="$HOMEBREW_PREFIX/opt/nvm"
-[ -s "$NVM_INSTALL_DIR/nvm.sh" ] && \. "$NVM_INSTALL_DIR/nvm.sh"
-[ -s "$NVM_INSTALL_DIR/etc/bash_completion.d/nvm" ] && \. "$NVM_INSTALL_DIR/etc/bash_completion.d/nvm"
 
 source ~/.zshrc.user
 
 export GITHUB_USERNAME=dfox-powell
 
-PATH="${HB_PARENT_DIR}/opt/${package}/bin:$PATH"
-alias k="kubectl"
-alias mpr="/Users/dfox-powell/flexport/mpr"
-alias dev="fx rdev"
-
 # pnpm
-export PNPM_HOME="/Users/dfox-powell/Library/pnpm"
+export PNPM_HOME="/Users/davidfox-powell/Library/pnpm"
+
+echo "PNPM HOME $PNPM_HOME"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm endcd /Users/dfox-powell/flexport
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" || echo "not found"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+nvm use 24
+
+# vim using
+mvim --version > /dev/null 2>&1
+MACVIM_INSTALLED=$?
+if [ $MACVIM_INSTALLED -eq 0 ]; then
+	echo "mac vim installed"
+  alias vim="mvim -v"
+fi
+export PATH="$HOME/.local/bin:$PATH"
+
+autoload -U +X bashcompinit && bashcompinit
+complete -o nospace -C /opt/homebrew/bin/terraform terraform
+
+# bun completions
+[ -s "/Users/davidfox-powell/.bun/_bun" ] && source "/Users/davidfox-powell/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+# OpenClaw Completion
+# source <(openclaw completion --shell zsh)
+export CLAUDE_CODE_AUTO_COMPACT_WINDOW=400000
+
+# Added by Antigravity
+export PATH="/Users/davidfox-powell/.antigravity/antigravity/bin:$PATH"
+
+export DISABLE_UPDATES=1

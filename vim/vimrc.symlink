@@ -91,16 +91,16 @@ endif
 " Use tab for trigger completion with characters ahead and navigate.
 " NOTE: Use command ':verbose imap <tab>' to make sure tab is not mapped by
 " other plugin before putting this into your config.
-inoremap <silent><expr> <TAB>
-    " \ pumvisible() ? "\<C-n>" :
-    " \ <SID>check_back_space() ? "\<TAB>" :
-    " \ coc#refresh()
-inoremap <expr><S-TAB> pumvisible() ? "\<C-p>" : "\<C-h>"
+" inoremap <silent><expr> <TAB>
+  " \ pumvisible() ? "\<C-n>" :
+  " \ <SID>check_back_space() ? "\<TAB>" :
+  " \ coc#refresh()
+" inoremap <expr><S-TAB> pumvisible() ? "\<C-p>" : "\<C-h>"
 
-function! s:check_back_space() abort
+" function! s:check_back_space() abort
 " let col = col('.') - 1
 " return !col || getline('.')[col - 1]  =~# '\s'
-endfunction
+" endfunction
 
 " Use <c-space> to trigger completion.
 if has('nvim')
@@ -112,7 +112,7 @@ endif
 " Make <CR> auto-select the first completion item and notify coc.nvim to
 " format on enter, <cr> could be remapped by other vim plugin
 inoremap <silent><expr> <cr> pumvisible() ? coc#_select_confirm()
-                            " \: "\<C-g>u\<CR>\<c-r>=coc#on_enter()\<CR>"
+  \: "\<C-g>u\<CR>\<c-r>=coc#on_enter()\<CR>"
 
 " Use `[g` and `]g` to navigate diagnostics
 " Use `:CocDiagnostics` to get all diagnostics of current buffer in location list.
@@ -130,11 +130,11 @@ nnoremap <silent> K :call <SID>show_documentation()<CR>
 
 function! s:show_documentation()
 " if (index(['vim','help'], &filetype) >= 0)
-  " execute 'h '.expand('<cword>')
+" " execute 'h '.expand('<cword>')
 " elseif (coc#rpc#ready())
-  " call CocActionAsync('doHover')
+" " call CocActionAsync('doHover')
 " else
-  " execute '!' . &keywordprg . " " . expand('<cword>')
+" " execute '!' . &keywordprg . " " . expand('<cword>')
 " endif
 endfunction
 
@@ -259,11 +259,11 @@ set clipboard=unnamed
 " Vim UI {
 
 if filereadable(expand("~/.vim/plugged/vim-colors-solarized/colors/solarized.vim"))
-" let g:solarized_termcolors=256
-" let g:solarized_termtrans=1
-" let g:solarized_contrast="normal"
-" let g:solarized_visibility="normal"
-" color solarized             " Load a colorscheme
+let g:solarized_termcolors=256
+let g:solarized_termtrans=1
+let g:solarized_contrast="normal"
+let g:solarized_visibility="normal"
+color solarized             " Load a colorscheme
 endif
 
 set tabpagemax=15               " Only show 15 tabs
@@ -494,17 +494,17 @@ let g:ctrlp_switch_buffer = 0
 let g:ctrlp_working_path_mode = 'r'
 nnoremap <silent> <D-t> :CtrlP<CR>
 nnoremap <silent> <D-r> :CtrlPMRU<CR>
-let g:ctrlp_custom_ignore = {
-    " \ 'dir':  '\.git$\|\.hg$\|\.svn$',
-    " \ 'file': '\.exe$\|\.so$\|\.dll$'
-    " \ }
-let g:ctrlp_user_command = {
-    " \ 'types': {
-    " \ 1: ['.git', 'cd %s && git ls-files . --cached --exclude-standard --others'],
-    " \ 2: ['.hg', 'hg --cwd %s locate -I .'],
-    " \ },
-    " \ 'fallback': 'find %s -type f'
-    " \ }
+" let g:ctrlp_custom_ignore = {
+" " " \ 'dir':  '\.git$\|\.hg$\|\.svn$',
+" " " \ 'file': '\.exe$\|\.so$\|\.dll$'
+" " " \ }
+" let g:ctrlp_user_command = {
+" " " \ 'types': {
+" " " \ 1: ['.git', 'cd %s && git ls-files . --cached --exclude-standard --others'],
+" " " \ 2: ['.hg', 'hg --cwd %s locate -I .'],
+" " " \ },
+" " " \ 'fallback': 'find %s -type f'
+" " " \ }
 
 " markdown_preview
 " let vim_markdown_preview_hotkey='<C-r>'
